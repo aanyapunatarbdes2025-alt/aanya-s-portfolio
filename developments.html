@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developments | Aanya’s Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+/* ===== 1. VARIABLES (change colors/fonts here once, updates everywhere) ===== */
+:root{
+  --coral:#ff6249; --pink:#f8c8e0; --purple:#c79af5; --blue:#d4e3ff;
+  --paper:#f5f2f2; --ink:#1f1f1f; --muted:#6b6b6b;
+  --pad:clamp(20px,5vw,46px);
+}
+
+/* ===== 2. RESET & BASE ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-weight:400;line-height:1.1}
+section{padding:60px var(--pad)}
+.label{font-size:11px;font-weight:500;letter-spacing:.02em;margin-bottom:14px}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:11px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* ===== 3. BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--coral);color:var(--ink);
+  font-size:13px;font-weight:500;padding:14px 22px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn:hover .arr{transform:translate(3px,-3px)}
+.btn.outline{background:transparent;border:1px solid var(--ink)}
+.btn.outline:hover{background:var(--ink);color:#fff}
+.arr{display:inline-block;transition:transform .2s}
+
+/* ===== 4. NAVBAR ===== */
+.nav{position:sticky;top:0;z-index:10;background:#fff;display:flex;justify-content:space-between;
+  align-items:center;padding:10px var(--pad)}
+.logo{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
+.logo-box{background:var(--coral);width:26px;height:26px;display:grid;place-items:center;font-size:16px;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:11px;font-weight:500}
+.nav-links a:not(.btn):hover{text-decoration:underline}
+.nav-links .btn{padding:14px 22px;margin-left:10px}
+
+/* ===== 5. HERO ===== */
+.hero{background:var(--pink);position:relative;min-height:calc(100vh - 56px);display:flex;flex-direction:column;
+  justify-content:space-between;gap:30px;padding-top:36px;padding-bottom:36px}
+.hero h1{font-size:clamp(40px,7vw,64px);font-weight:300;letter-spacing:-.02em;line-height:1.05}
+.hero h1 strong{font-weight:700}
+.hero h1 span{display:block;margin-top:6px}
+.hero-star{position:absolute;right:var(--pad);top:100px;width:clamp(110px,14vw,125px);aspect-ratio:1;
+  background:var(--purple);display:grid;place-items:center;font-size:100px;font-weight:700;
+  padding-top:30px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.hero-sub{max-width:420px;font-size:15px;font-weight:500}
+
+/* ===== 6. WORK CARDS ===== */
+.work{padding-top:60px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:28px;flex-wrap:wrap}
+.section-head h2,.skills h2{font-size:clamp(32px,5vw,36px);font-weight:400}
+.section-head .muted{max-width:240px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{position:relative;min-height:172px;padding:16px 18px;border:1px solid var(--ink);border-radius:4px;
+  display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s}
+.card:hover{transform:translateY(-6px)}
+.card:hover .arr{transform:translate(3px,-3px)}
+.card .arr{position:absolute;top:14px;right:18px;font-size:16px}
+.card h3{font-size:44px;font-weight:400}
+.card h4{font-size:16px;font-weight:400;margin-bottom:4px}
+.card p{font-size:9px;color:#333}
+.blue{background:var(--blue)} .purple{background:var(--purple)} .pink{background:var(--pink)} .coral{background:var(--coral)}
+
+/* ===== 7. ABOUT ===== */
+.about{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center}
+.portrait{position:relative;background:#e4e0e1;border:1px solid #bbb;aspect-ratio:1/.85;font-size:11px;color:#555}
+.portrait .tl{position:absolute;top:16px;left:14px;font-size:9px}
+.portrait .tr{position:absolute;top:14px;right:14px}
+.portrait .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px}
+.portrait .plus{font-size:34px;font-weight:200}
+.portrait .bottom{position:absolute;bottom:14px;width:100%;text-align:center;font-size:9px}
+.about h2{font-size:clamp(32px,4.5vw,40px);margin-bottom:22px}
+.lead{font-size:15px;margin-bottom:18px;max-width:440px}
+.about .muted{font-size:13px;max-width:440px;margin-bottom:26px}
+.about .btn{padding:12px 20px}
+
+/* ===== 8. SKILLS ===== */
+.skills{background:var(--blue);display:grid;grid-template-columns:1.9fr 1fr;gap:50px;border-bottom:18px solid var(--purple)}
+.skills h2{margin-bottom:12px}
+.rows{margin-top:36px}
+.row{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;padding:22px 0;border-top:1px solid #555}
+.row h4{font-size:15px;font-weight:400;margin-bottom:4px}
+.skills-right{padding-top:86px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px;margin-top:20px}
+.tool h4{font-size:13px;font-weight:500;margin-bottom:2px}
+.icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--ink);border-radius:4px;
+  margin-bottom:14px;font-size:14px;transition:background .2s,color .2s}
+.tool:hover .icon{background:var(--ink);color:#fff}
+
+/* ===== 9. FOOTER ===== */
+.cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:60px var(--pad) 40px}
+.cta h2{font-size:clamp(36px,6vw,48px)}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1.6fr 1fr;gap:30px;padding:0 var(--pad) 50px}
+.foot-title{font-size:18px;font-weight:500;margin-bottom:6px}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#444}
+.links a:hover{text-decoration:underline}
+.bar{background:var(--coral);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px var(--pad);font-size:10px}
+
+/* ===== 10. RESPONSIVE ===== */
+@media (max-width:900px){
+  .cards{grid-template-columns:1fr 1fr}
+  .about,.skills{grid-template-columns:1fr}
+  .skills-right{padding-top:0}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .nav-links a:not(.btn){display:none}
+  .cards{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:8px}
+  .hero-star{top:auto;bottom:140px;width:90px;font-size:70px;padding-top:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* ===== PROJECT PAGE ===== */
+.page-hero{background:var(--pink);padding-top:22px;padding-bottom:44px}
+.crumbs{font-size:10px;margin-bottom:44px}
+.crumbs a:hover{text-decoration:underline}
+.page-hero h1{font-size:clamp(40px,7vw,56px);font-weight:400;letter-spacing:-.02em;margin-bottom:14px}
+.page-hero p.sub{font-size:14px;max-width:460px}
+.project{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:center;padding:50px var(--pad)}
+.project.blue{background:var(--blue)} .project.pink{background:var(--pink)}
+.project h2{font-size:clamp(30px,4vw,36px);margin-bottom:14px}
+.project .desc{font-size:12px;max-width:330px;margin-bottom:22px}
+.project .btn{padding:11px 18px;font-size:11px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pic{position:relative;background:#e4e0e1;border:1px solid #888;aspect-ratio:1/1.08;font-size:9px;color:#444}
+.pic .tl{position:absolute;top:10px;left:10px}
+.pic .tr{position:absolute;top:8px;right:10px}
+.pic .mid{position:absolute;inset:0;display:grid;place-items:center;font-size:12px}
+.pic .bt{position:absolute;bottom:10px;width:100%;text-align:center}
+.pic:hover{background:#d8d3d5}
+.strip{height:18px;background:var(--purple)}
+@media (max-width:900px){.project{grid-template-columns:1fr;gap:26px}}
+@media (max-width:560px){.pics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <header class="nav">
+    <a href="index.html" class="logo"><span class="logo-box">a.</span> aanya’s portfolio</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="#contact" class="btn">Let’s Talk <span class="arr">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero">
+      <p class="crumbs"><a href="index.html">Home</a> / Dev</p>
+      <h1>Developments</h1>
+      <p class="sub">Exploring ideas, refining concepts and evolving creative solutions through design.</p>
+    </section>
+    <section class="project blue">
+      <div>
+        <p class="label">01 / VISUAL IDENTITY</p>
+        <h2>Project 1</h2>
+        <p class="desc">A collection of creative explorations and design projects driven by ideas, experimentation and visual storytelling.</p>
+        <a href="#" class="btn outline">View case study <span class="arr">↗</span></a>
+      </div>
+      <div class="pics"><div class="pic"><span class="tl">IMAGE SPACE</span><span class="tr">+</span><div class="mid">Project Pictures</div><span class="bt">Square image placeholder</span></div><div class="pic"><span class="tl">IMAGE SPACE</span><span class="tr">+</span><div class="mid">Project Pictures</div><span class="bt">Square image placeholder</span></div></div>
+    </section>
+    <section class="project pink">
+      <div>
+        <p class="label">02 / VISUAL IDENTITY</p>
+        <h2>Project 2</h2>
+        <p class="desc">A collection of creative explorations and design projects driven by ideas, experimentation and visual storytelling.</p>
+        <a href="#" class="btn outline">View case study <span class="arr">↗</span></a>
+      </div>
+      <div class="pics"><div class="pic"><span class="tl">IMAGE SPACE</span><span class="tr">+</span><div class="mid">Project Pictures</div><span class="bt">Square image placeholder</span></div><div class="pic"><span class="tl">IMAGE SPACE</span><span class="tr">+</span><div class="mid">Project Pictures</div><span class="bt">Square image placeholder</span></div></div>
+    </section>
+    <section class="project blue">
+      <div>
+        <p class="label">03 / VISUAL IDENTITY</p>
+        <h2>Project 3</h2>
+        <p class="desc">A collection of creative explorations and design projects driven by ideas, experimentation and visual storytelling.</p>
+        <a href="#" class="btn outline">View case study <span class="arr">↗</span></a>
+      </div>
+      <div class="pics"><div class="pic"><span class="tl">IMAGE SPACE</span><span class="tr">+</span><div class="mid">Project Pictures</div><span class="bt">Square image placeholder</span></div><div class="pic"><span class="tl">IMAGE SPACE</span><span class="tr">+</span><div class="mid">Project Pictures</div><span class="bt">Square image placeholder</span></div></div>
+    </section>
+    <div class="strip"></div>
+  </main>
+  <footer id="contact">
+    <div class="cta">
+      <div>
+        <p class="label">HAVE AN IDEA IN MIND?</p>
+        <h2>Want to work together?</h2>
+      </div>
+      <a href="mailto:hello@example.com" class="btn">Let’s Talk <span class="arr">↗</span></a>
+    </div>
+    <div class="foot-grid">
+      <div><h4 class="foot-title">Aanya’s Portfolio</h4><p class="muted tiny">A curious mind. A work in progress.</p></div>
+      <div><p class="label">EXPLORE THE WORK</p><p class="links"><a href="communication-design.html">CD ↗</a><a href="product-design.html">PD ↗</a><a href="fashion-communication.html">FC ↗</a><a href="developments.html">Dev ↗</a><a href="photography.html">PH ↗</a><a href="research-paper.html">RP ↗</a></p></div>
+      <div><p class="label">ELSEWHERE</p><p class="links"><a href="#">Behance ↗</a><a href="#">Instagram ↗</a><a href="#">LinkedIn ↗</a></p></div>
+    </div>
+    <div class="bar"><span>© Aanya · Portfolio concept</span><span>Self-initiated studies. Always exploring.</span></div>
+  </footer>
+</body>
+</html>
